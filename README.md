@@ -25,7 +25,7 @@ The pedotransfer functions are *inverse*: a neural network predicts the **parame
 
 Each model is trained with four input sets: **SSC** (sand, silt, clay), **SSCBD** (+ bulk density), **SSCOC** (+ organic carbon) and **SSCBDOC** (+ both). This gives **12 ensembles of 10 networks**. Depth is an input to every model.
 
-**Accuracy on the independent test set** (R² is the squared correlation; 95 % cluster-bootstrap intervals are in each `models/ptf_model_bundle/<RUN>/test_bootstrap_metric_CIs.csv`):
+**Accuracy on the independent test set** (R² is the squared correlation; 95 % cluster-bootstrap intervals):
 
 | Model | Inputs | θ RMSE (cm³ cm⁻³) | θ R² | log₁₀K(h) RMSE | log₁₀Ksat RMSE | log₁₀Ksat R² |
 |---|---|---|---|---|---|---|
