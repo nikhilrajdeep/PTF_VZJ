@@ -2,8 +2,6 @@
 
 **Soil-water retention, hydraulic conductivity and plant-available water of a single soil, from physics-constrained deep-ensemble pedotransfer functions.**
 
-**Open the app: https://ptf-vzj.streamlit.app/**
-
 [![Open in Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://ptf-vzj.streamlit.app/)
 [![tests](https://github.com/nikhilrajdeep/PTF_VZJ/actions/workflows/tests.yml/badge.svg)](https://github.com/nikhilrajdeep/PTF_VZJ/actions/workflows/tests.yml)
 [![Code: MIT](https://img.shields.io/badge/code-MIT-blue.svg)](LICENSE)
