@@ -20,4 +20,7 @@ def test_every_model_runs():
             at.selectbox(key="iset").set_value(iset).run()
             assert not at.exception, (fam, iset)
             fc, pwp, paw = (float(m.value) for m in at.metric[:3])
+            shown = list(at.dataframe[0].value["Parameter"])
+            assert shown[:5] == ["θr", "θs", "α (cm⁻¹)", "n", "Ksat (cm d⁻¹)"]
+            assert shown[5:] == (["ω", "λ"] if fam == "PDI" else ["L"])
             assert 0 < pwp < fc < 1 and abs(fc - pwp - paw) < 2e-3

@@ -27,6 +27,10 @@ MODEL_ROOT = ROOT / "models" / "ptf_model_bundle"
 SWRC_PF = (-2.0, 7.0, 0.05)
 Z_SCORE = 1.0
 BAND_LABEL = "Ensemble mean ± 1 SD (10 members)"
+# Symbols shown in the table.  L is Mualem's pore-connectivity exponent, stored as
+# "tau" in the model files; omega and lambda are the PDI conductivity parameters.
+SYMBOLS = {"theta_r": "θr", "theta_s": "θs", "alpha": "α (cm⁻¹)", "n": "n",
+           "ksat": "Ksat (cm d⁻¹)", "tau": "L", "omega": "ω", "lambda": "λ"}
 
 st.set_page_config(page_title="Inverse-PTF Explorer", page_icon="💧",
                    layout="wide", initial_sidebar_state="collapsed")
@@ -102,8 +106,6 @@ def curve_panels(pf, th, lk, fc_pt, pwp_pt, title_suffix, k_theta=None):
 
 def main():
     st.title("💧 Inverse-PTF Explorer")
-    st.caption("Soil-water retention, hydraulic conductivity and plant-available water from "
-               "physics-constrained deep-ensemble pedotransfer functions.")
     st.markdown("##### Enter measured soil properties")
     fam, iset = model_selector()
     en = get_model(fam, iset)
@@ -156,11 +158,11 @@ def main():
             key = "log10_ksat" if name == "ksat" else name
             m, lo, hi, _ = band(par[key][:, :1].astype(float))
             if name == "ksat":
-                rows.append(["Ksat (cm d⁻¹)", f"{10 ** m[0]:.4g}", f"{10 ** lo[0]:.4g} – {10 ** hi[0]:.4g}"])
+                rows.append([SYMBOLS[name], f"{10 ** m[0]:.4g}", f"{10 ** lo[0]:.4g} – {10 ** hi[0]:.4g}"])
             else:
-                rows.append([name, f"{m[0]:.4g}", f"{lo[0]:.4g} – {hi[0]:.4g}"])
+                rows.append([SYMBOLS[name], f"{m[0]:.4g}", f"{lo[0]:.4g} – {hi[0]:.4g}"])
         if fam == "IVG":                         # not predicted, but part of K(h)
-            rows.append(["tau", f"{en.bounds['tau']:.4g}", "fixed"])
+            rows.append([SYMBOLS["tau"], f"{en.bounds['tau']:.4g}", "fixed"])
         st.dataframe(pd.DataFrame(rows, columns=["Parameter", "Ensemble mean", "± 1 SD"]),
                      hide_index=True, width="stretch")
 

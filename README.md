@@ -19,11 +19,13 @@ The pedotransfer functions are *inverse*: a neural network predicts the **parame
 
 | Model | Retention θ(h) | Conductivity K(h) | Predicted parameters |
 |---|---|---|---|
-| **VG** | van Genuchten (1980), m = 1 − 1/n | van Genuchten–Mualem | θr, θs, α, n, Ksat, τ |
-| **PDI** | Peters–Durner–Iden: capillary + adsorbed (film) water | capillary + film flow | θr, θs, α, n, Ksat, ω, λ |
-| **IVG** | Improved van Genuchten (Ghorbani et al., 2025): θ = θs·A + θr·ln(h₀/h)·(1 − A), with A = [1 + (αh)ⁿ]⁻ᵐ and pF(h₀) = 6.8 | Mualem integral of the IVG curve, solved numerically with τ = 0.5 | θr (< θs/20), θs, α, n, Ksat |
+| **VG** | van Genuchten (1980), m = 1 − 1/n | van Genuchten–Mualem (Mualem, 1976; van Genuchten, 1980) | θr, θs, α, n, Ksat, L |
+| **PDI** | Peters–Durner–Iden (Peters, 2013, 2014; Iden & Durner, 2014): capillary + adsorbed water | K = Ksat·[(1 − ω)·K<sub>cap</sub> + ω·K<sub>film</sub>] | θr, θs, α, n, Ksat, ω, λ |
+| **IVG** | Improved van Genuchten (Ghorbani et al., 2025): θ = θs·A + θr·ln(h₀/h)·(1 − A), with A = [1 + (αh)ⁿ]⁻ᵐ and pF(h₀) = 6.8 | Mualem integral of the IVG curve, solved numerically with L = 0.5 | θr (< θs/20), θs, α, n, Ksat |
 
 Each model is trained with four input sets: **SSC** (sand, silt, clay), **SSCBD** (+ bulk density), **SSCOC** (+ organic carbon) and **SSCBDOC** (+ both). This gives **12 ensembles of 10 networks**. Depth is an input to every model.
+
+L is the pore-connectivity (tortuosity) exponent of the Mualem model (`tau` in the model files). In PDI, ω weights film against capillary conductivity, and λ is the exponent on capillary saturation in K<sub>cap</sub>.
 
 **Accuracy on the independent test set** (R² is the squared correlation; 95 % cluster-bootstrap intervals are in each `models/ptf_model_bundle/<RUN>/test_bootstrap_metric_CIs.csv`):
 
@@ -68,9 +70,25 @@ tests/                       checks against the PyTorch code of the training not
 
 ## Citation
 
-Please cite this repository (see [`CITATION.cff`](CITATION.cff)). The IVG models use the retention model of:
+Please cite this repository (see [`CITATION.cff`](CITATION.cff)) and the original papers of the model you use.
 
-> Ghorbani, A., Babaeian, E., Sadeghi, M., Durner, W., Jones, S. B., & van Genuchten, M. Th. (2025). An improved van Genuchten soil water characteristic model to account for surface adsorptive forces. *Journal of Hydrology*, 661, 133692.
+**VG**
+
+> van Genuchten, M. Th. (1980). A closed-form equation for predicting the hydraulic conductivity of unsaturated soils. *Soil Science Society of America Journal*, 44(5), 892–898. https://doi.org/10.2136/sssaj1980.03615995004400050002x
+
+> Mualem, Y. (1976). A new model for predicting the hydraulic conductivity of unsaturated porous media. *Water Resources Research*, 12(3), 513–522. https://doi.org/10.1029/WR012i003p00513
+
+**PDI**
+
+> Peters, A. (2013). Simple consistent models for water retention and hydraulic conductivity in the complete moisture range. *Water Resources Research*, 49(10), 6765–6780. https://doi.org/10.1002/wrcr.20548
+
+> Iden, S. C., & Durner, W. (2014). Comment on "Simple consistent models for water retention and hydraulic conductivity in the complete moisture range" by A. Peters. *Water Resources Research*, 50(9), 7530–7534. https://doi.org/10.1002/2014WR015937
+
+> Peters, A. (2014). Reply to comment by S. Iden and W. Durner on "Simple consistent models for water retention and hydraulic conductivity in the complete moisture range". *Water Resources Research*, 50(9), 7535–7539. https://doi.org/10.1002/2014WR016107
+
+**IVG**
+
+> Ghorbani, A., Babaeian, E., Sadeghi, M., Durner, W., Jones, S. B., & van Genuchten, M. Th. (2025). An improved van Genuchten soil water characteristic model to account for surface adsorptive forces. *Journal of Hydrology*, 661, 133692. https://doi.org/10.1016/j.jhydrol.2025.133692
 
 Related app with maps for Florida: [PTF_Retention_Curve](https://github.com/nikhilrajdeep/PTF_Retention_Curve).
 
