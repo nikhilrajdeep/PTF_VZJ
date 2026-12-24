@@ -53,7 +53,6 @@ Please cite this repository (see [`CITATION.cff`](CITATION.cff)) and the origina
 
 > Mualem, Y. (1976). A new model for predicting the hydraulic conductivity of unsaturated porous media. *Water Resources Research*, 12(3), 513–522. https://doi.org/10.1029/WR012i003p00513
 
-> Schaap, M. G., & Leij, F. J. (2000). Improved prediction of unsaturated hydraulic conductivity with the Mualem-van Genuchten model. *Soil Science Society of America Journal*, 64(3), 843–851. https://doi.org/10.2136/sssaj2000.643843x
 
 **PDI**
 
