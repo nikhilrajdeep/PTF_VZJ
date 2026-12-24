@@ -103,3 +103,32 @@ references:
     end: "7539"
     year: 2014
     doi: "10.1002/2014WR016107"
+  - type: article
+    title: "The PDI model system for parameterizing soil hydraulic properties"
+    authors:
+      - family-names: Peters
+        given-names: Andre
+      - family-names: Durner
+        given-names: Wolfgang
+      - family-names: Iden
+        given-names: Sascha C.
+    journal: "Vadose Zone Journal"
+    volume: 23
+    issue: "4"
+    start: "e20338"
+    year: 2024
+    doi: "10.1002/vzj2.20338"
+  - type: article
+    title: "Improved prediction of unsaturated hydraulic conductivity with the Mualem-van Genuchten model"
+    authors:
+      - family-names: Schaap
+        given-names: Marcel G.
+      - family-names: Leij
+        given-names: Feike J.
+    journal: "Soil Science Society of America Journal"
+    volume: 64
+    issue: "3"
+    start: "843"
+    end: "851"
+    year: 2000
+    doi: "10.2136/sssaj2000.643843x"

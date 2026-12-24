@@ -27,8 +27,8 @@ MODEL_ROOT = ROOT / "models" / "ptf_model_bundle"
 SWRC_PF = (-2.0, 7.0, 0.05)
 Z_SCORE = 1.0
 BAND_LABEL = "Ensemble mean ± 1 SD (10 members)"
-# Symbols shown in the table.  L is Mualem's pore-connectivity exponent, stored as
-# "tau" in the model files; omega and lambda are the PDI conductivity parameters.
+# Symbols shown in the table.  L is the Mualem exponent of VG and IVG, stored as "tau"
+# in the model files; omega and lambda are the PDI conductivity parameters.
 SYMBOLS = {"theta_r": "θr", "theta_s": "θs", "alpha": "α (cm⁻¹)", "n": "n",
            "ksat": "Ksat (cm d⁻¹)", "tau": "L", "omega": "ω", "lambda": "λ"}
 
