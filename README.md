@@ -67,7 +67,6 @@ Please cite this repository (see [`CITATION.cff`](CITATION.cff)) and the origina
 
 > Ghorbani, A., Babaeian, E., Sadeghi, M., Durner, W., Jones, S. B., & van Genuchten, M. Th. (2025). An improved van Genuchten soil water characteristic model to account for surface adsorptive forces. *Journal of Hydrology*, 661, 133692. https://doi.org/10.1016/j.jhydrol.2025.133692
 
-Related app with maps for Florida: [PTF_Retention_Curve](https://github.com/nikhilrajdeep/PTF_Retention_Curve).
 
 ## Licence
 
