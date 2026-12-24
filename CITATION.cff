@@ -1,0 +1,42 @@
+cff-version: 1.2.0
+message: "If you use this software or the trained models, please cite it as below."
+title: "Inverse-PTF Explorer: VG, PDI and IVG deep-ensemble pedotransfer functions for soil water retention and hydraulic conductivity"
+type: software
+authors:
+  - family-names: Deep
+    given-names: Nikhil Raj
+    affiliation: "Soil, Water, and Ecosystem Sciences, University of Florida"
+repository-code: "https://github.com/nikhilrajdeep/PTF_VZJ"
+license: MIT
+version: 1.0.0
+date-released: 2026-12-23
+keywords:
+  - pedotransfer function
+  - soil water retention curve
+  - hydraulic conductivity
+  - van Genuchten
+  - Peters-Durner-Iden
+  - improved van Genuchten
+  - physics-informed machine learning
+  - deep ensemble
+  - plant-available water
+references:
+  - type: article
+    title: "An improved van Genuchten soil water characteristic model to account for surface adsorptive forces"
+    authors:
+      - family-names: Ghorbani
+        given-names: Asghar
+      - family-names: Babaeian
+        given-names: Ebrahim
+      - family-names: Sadeghi
+        given-names: Morteza
+      - family-names: Durner
+        given-names: Wolfgang
+      - family-names: Jones
+        given-names: Scott B.
+      - family-names: van Genuchten
+        given-names: Martinus Th.
+    journal: "Journal of Hydrology"
+    volume: 661
+    start: "133692"
+    year: 2025
