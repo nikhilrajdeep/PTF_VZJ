@@ -29,13 +29,13 @@ Each model is trained with four input sets: **SSC** (sand, silt, clay), **SSCBD*
 
 VG (van Genuchten, 1980; Mualem, 1976), with effective saturation $S_e = [1+(\alpha h)^n]^{-m}$:
 
-$$K = K_{sat}\, S_e^{L}\,\left[1-\left(1-S_e^{1/m}\right)^m\right]^2$$
+$$K = K_{sat} S_e^{L} \left[1-\left(1-S_e^{1/m}\right)^m\right]^2$$
 
 PDI (Peters, 2013, with the scaled saturation of Iden & Durner, 2014, and the closed-form capillary term of Peters, 2014):
 
-$$K = K_{sat}\left[(1-\omega)\,K_{cap} + \omega\,K_{film}\right]$$
+$$K = K_{sat}\left[(1-\omega) K_{cap} + \omega K_{film}\right]$$
 
-$$K_{cap} = S_{cap}^{\lambda}\left[1-\left(\frac{1-\Gamma^{1/m}}{1-\Gamma_0^{1/m}}\right)^m\right]^2, \qquad K_{film} = \left(\frac{h_0}{h_a}\right)^{a\,(1-S_{ad})}$$
+$$K_{cap} = S_{cap}^{\lambda}\left[1-\left(\frac{1-\Gamma^{1/m}}{1-\Gamma_0^{1/m}}\right)^m\right]^2, \qquad K_{film} = \left(\frac{h_0}{h_a}\right)^{a (1-S_{ad})}$$
 
 $$S_{cap} = \frac{\Gamma-\Gamma_0}{1-\Gamma_0}, \qquad \Gamma = [1+(\alpha h)^n]^{-m}, \qquad \Gamma_0 = \Gamma(h_0)$$
 
