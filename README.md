@@ -62,7 +62,6 @@ Please cite this repository (see [`CITATION.cff`](CITATION.cff)) and the origina
 
 > Peters, A. (2014). Reply to comment by S. Iden and W. Durner on "Simple consistent models for water retention and hydraulic conductivity in the complete moisture range". *Water Resources Research*, 50(9), 7535–7539. https://doi.org/10.1002/2014WR016107
 
-> Peters, A., Durner, W., & Iden, S. C. (2024). The PDI model system for parameterizing soil hydraulic properties. *Vadose Zone Journal*, 23(4), e20338. https://doi.org/10.1002/vzj2.20338
 
 **IVG**
 
