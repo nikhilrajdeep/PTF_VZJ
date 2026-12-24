@@ -25,29 +25,6 @@ The pedotransfer functions are *inverse*: a neural network predicts the **parame
 
 Each model is trained with four input sets: **SSC** (sand, silt, clay), **SSCBD** (+ bulk density), **SSCOC** (+ organic carbon) and **SSCBDOC** (+ both). This gives **12 ensembles of 10 networks**. Depth is an input to every model.
 
-**Accuracy on the independent test set** (R² is the squared correlation; 95 % cluster-bootstrap intervals):
-
-| Model | Inputs | θ RMSE (cm³ cm⁻³) | θ R² | log₁₀K(h) RMSE | log₁₀Ksat RMSE | log₁₀Ksat R² |
-|---|---|---|---|---|---|---|
-| VG | SSC | 0.073 | 0.78 | 0.61 | 0.56 | 0.26 |
-| VG | SSCBD | 0.054 | 0.87 | 0.54 | 0.53 | 0.35 |
-| VG | SSCOC | 0.057 | 0.86 | 0.59 | 0.54 | 0.28 |
-| VG | SSCBDOC | 0.052 | 0.89 | 0.53 | 0.51 | 0.35 |
-| PDI | SSC | 0.071 | 0.79 | 0.66 | 0.50 | 0.37 |
-| PDI | SSCBD | 0.053 | 0.88 | 0.65 | 0.45 | 0.49 |
-| PDI | SSCOC | 0.056 | 0.87 | 0.65 | 0.48 | 0.39 |
-| PDI | SSCBDOC | 0.051 | 0.89 | 0.65 | 0.43 | 0.52 |
-| IVG | SSC | 0.070 | 0.79 | 0.76 | 0.50 | 0.37 |
-| IVG | SSCBD | 0.054 | 0.87 | 0.60 | 0.51 | 0.40 |
-| IVG | SSCOC | 0.057 | 0.86 | 0.67 | 0.51 | 0.33 |
-| IVG | SSCBDOC | 0.052 | 0.89 | 0.57 | 0.49 | 0.40 |
-
-**Notes**
-
-- The shaded band is the ensemble mean ± 1 SD of the 10 networks. It shows model spread and is not a calibrated predictive interval.
-- Sand, silt and clay are rescaled to sum to 100 % when they do not.
-- FC is θ at pF 2.0 (sandy soils, default) or pF 2.54, PWP is θ at pF 4.2 (adjustable), and PAW = FC − PWP.
-
 ## Run it on your computer
 
 ```
