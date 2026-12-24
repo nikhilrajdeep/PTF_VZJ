@@ -2,6 +2,9 @@
 
 **Soil-water retention, hydraulic conductivity and plant-available water of a single soil, from physics-constrained deep-ensemble pedotransfer functions.**
 
+**Open the app: https://ptf-vzj.streamlit.app/**
+
+[![Open in Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://ptf-vzj.streamlit.app/)
 [![tests](https://github.com/nikhilrajdeep/PTF_VZJ/actions/workflows/tests.yml/badge.svg)](https://github.com/nikhilrajdeep/PTF_VZJ/actions/workflows/tests.yml)
 [![Code: MIT](https://img.shields.io/badge/code-MIT-blue.svg)](LICENSE)
 [![Models: CC BY 4.0](https://img.shields.io/badge/models-CC%20BY%204.0-lightgrey.svg)](LICENSE-DATA.md)
@@ -45,7 +48,7 @@ Each model is trained with four input sets: **SSC** (sand, silt, clay), **SSCBD*
 - Sand, silt and clay are rescaled to sum to 100 % when they do not.
 - FC is θ at pF 2.0 (sandy soils, default) or pF 2.54, PWP is θ at pF 4.2 (adjustable), and PAW = FC − PWP.
 
-## Run it
+## Run it on your computer
 
 ```
 pip install -r requirements.txt
